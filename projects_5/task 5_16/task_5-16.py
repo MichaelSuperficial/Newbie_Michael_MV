@@ -4,22 +4,19 @@ connection = None
 cursor = None
 
 try:
-    # Устанавливаем соединение с ВАШИМИ параметрами
     connection = psycopg2.connect(
         host="localhost",
-        port="5435",               # Из вашего скриншота
+        port="5435",              
         user="postgres",
-        password="student",        # Из вашего сообщения
-        database="student_task"    # Из вашего скриншота
+        password="student",       
+        database="student_task"   
     )
     print("Подключение к базе данных прошло успешно!")
 
     cursor = connection.cursor()
 
-    # Выполняем SQL-запрос (выводим все товары)
     cursor.execute("SELECT id, name, category FROM products;")
 
-    # Извлекаем все строки
     products = cursor.fetchall()
 
     print("\nСписок товаров:")

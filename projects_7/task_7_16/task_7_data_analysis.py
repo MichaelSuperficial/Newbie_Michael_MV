@@ -20,8 +20,6 @@ import warnings
 import pandas as pd
 import psycopg2
 
-# Графики сохраняются в файл, окно не открывается — скрипт можно запускать
-# без графической среды (в том числе на сервере).
 import matplotlib
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt
@@ -29,8 +27,6 @@ import matplotlib.gridspec as gridspec
 from matplotlib.patches import Patch
 import seaborn as sns
 
-# pandas предупреждает про «непротестированные» DBAPI2-соединения.
-# Для psycopg2 + PostgreSQL запрос работает корректно, поэтому скрываем шум.
 warnings.filterwarnings("ignore", message=".*SQLAlchemy.*")
 warnings.filterwarnings("ignore", category=UserWarning, module="seaborn")
 
@@ -38,8 +34,6 @@ BASE_DIR = os.path.dirname(os.path.abspath(__file__))
 OUTPUT_PNG = os.path.join(BASE_DIR, "price_charts.png")
 OUTPUT_TXT = os.path.join(BASE_DIR, "task_7_output.txt")
 
-# Параметры подключения к контейнеру с PostgreSQL.
-# Значения можно переопределить переменными окружения.
 DB_CONFIG = {
     "host": os.getenv("DB_HOST", "localhost"),
     "port": os.getenv("DB_PORT", "5435"),
@@ -48,14 +42,12 @@ DB_CONFIG = {
     "dbname": os.getenv("DB_NAME", "student_task"),
 }
 
-# Единая палитра: одна и та же категория всегда одного цвета на всех графиках.
 CATEGORY_ORDER = ["Бытовая техника", "Одежда", "Книги", "Продукты", "Электроника"]
 CATEGORY_COLORS = dict(zip(CATEGORY_ORDER,
                            ["#4a90d9", "#e07b54", "#5cb85c", "#9b59b6", "#f0ad4e"]))
 
 
 class Tee:
-    """Пишет вывод одновременно в консоль и в UTF-8 файл."""
 
     def __init__(self, path):
         self.terminal = sys.stdout
@@ -236,7 +228,7 @@ def build_dashboard(df, stats, cat, prod, anomalies):
     print("\n=== 5. Построение графиков ===")
 
     plt.rcParams.update({
-        "font.family": "DejaVu Sans",   # поддерживает кириллицу
+        "font.family": "DejaVu Sans",  
         "font.size": 10,
         "axes.spines.top": False,
         "axes.spines.right": False,
@@ -262,8 +254,6 @@ def build_dashboard(df, stats, cat, prod, anomalies):
     ax4 = fig.add_subplot(gs[1, 1:3])   # топ-10 по разбросу
 
     # ── ГРАФИК 1: горизонтальная столбчатая диаграмма ──────────────────────
-    # Горизонтальные столбцы удобны для категорий с текстовыми названиями:
-    # подписи не приходится поворачивать, они читаются слева направо.
     categories = list(cat.index)
     means = cat["mean"].to_numpy()
     bars1 = ax1.barh(
@@ -285,8 +275,7 @@ def build_dashboard(df, stats, cat, prod, anomalies):
     ax1.invert_yaxis()   # самая дорогая категория — сверху
 
     # ── ГРАФИК 2: boxplot (ящик с усами) ───────────────────────────────────
-    # Boxplot компактно показывает медиану, квартили, размах и выбросы,
-    # поэтому лучше всего подходит для сравнения распределений по категориям.
+  
     sns.boxplot(
         data=df, x="price", y="category",
         order=CATEGORY_ORDER, hue="category", hue_order=CATEGORY_ORDER,
@@ -304,8 +293,7 @@ def build_dashboard(df, stats, cat, prod, anomalies):
     ax2.legend(fontsize=8, loc="lower right")
 
     # ── ГРАФИК 3: гистограмма + KDE + статистические метрики ───────────────
-    # Гистограмма показывает форму распределения и наличие пиков,
-    # KDE сглаживает её. Вертикальные линии — среднее, медиана и квартили.
+  
     ax3.hist(df["price"], bins=30, density=True, color="#4a90d9",
              alpha=0.60, edgecolor="white", label="Гистограмма")
     sns.kdeplot(df["price"], ax=ax3, color="#1f3b73", linewidth=2,
@@ -338,8 +326,6 @@ def build_dashboard(df, stats, cat, prod, anomalies):
                    "edgecolor": "lightgray", "alpha": 0.9})
 
     # ── ГРАФИК 4: топ-10 товаров по разбросу цен ───────────────────────────
-    # Горизонтальные столбцы упрощают сравнение товаров; подписи оси Y
-    # дополнены диапазоном «минимум–максимум», чтобы видеть обе цены.
     top10 = prod.sort_values("spread", ascending=False).head(10).copy()
     top10["short_name"] = top10["product_name"].map(shorten_product)
     labels = [
@@ -480,7 +466,6 @@ def print_conclusions(stats, cat, prod, anomalies):
     else:
         print("  ✓ Товаров с изменением цены более чем в 10 раз нет.")
 
-    # Наблюдение о загрузке данных.
     timestamp_note = prod.attrs.get("timestamp_note", "")
     if timestamp_note:
         print(f"\n  Примечание: {timestamp_note} — признаки пакетной загрузки "
@@ -495,7 +480,6 @@ def main():
         stats = compute_stats(df)
         cat, prod = build_tables(df)
 
-        # Небольшое наблюдение о происхождении данных (для вывода).
         per_time = df["created_at"].value_counts()
         bulk = per_time[per_time > 1]
         if len(bulk):

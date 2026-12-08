@@ -18,12 +18,9 @@ import warnings
 import pandas as pd
 import psycopg2
 
-# pandas предупреждает про «непротестированные» DBAPI2-соединения.
-# Для psycopg2 + PostgreSQL запрос работает корректно, поэтому скрываем шум.
+
 warnings.filterwarnings("ignore", message=".*SQLAlchemy.*")
 
-# Параметры подключения к контейнеру с PostgreSQL.
-# Значения можно переопределить переменными окружения.
 DB_CONFIG = {
     "host": os.getenv("DB_HOST", "localhost"),
     "port": os.getenv("DB_PORT", "5435"),

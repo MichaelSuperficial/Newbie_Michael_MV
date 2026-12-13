@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Анатомия CSS-правила</title>
+    <style>
+        /* Однострочный комментарий: базовые настройки страницы. */
+        body {
+            font-family: "Segoe UI", Arial, sans-serif;   /* комментарий в конце строки после объявления */
+            background: #f4f7fa;
+            color: #25313d;
+            line-height: 1.65;
+            padding: 32px 20px;
+            margin: 0;
+        }
+
+        /*
+           Многострочный комментарий.
+           Заголовок первого уровня — самый крупный
+           на странице: с нижней границей и отступами.
+        */
+        h1 {
+            color: #16324f;
+            font-size: 32px;
+            margin: 0 0 18px;
+            padding-bottom: 12px;
+            border-bottom: 3px solid #4c86d8;
+        }
+
+        h2 {
+            color: #2b4d78;
+            font-size: 22px;
+            margin: 24px 0 10px;
+            padding-left: 10px;
+            border-left: 4px solid #7fb4ff;
+        }
+
+        p {
+            font-size: 16px;
+            max-width: 760px;
+            margin: 0 0 12px;
+            text-align: justify;
+        }
+
+        a {
+            color: #1a5fb4;
+            text-decoration: underline;
+            font-weight: 600;
+        }
+    </style>
+</head>
+<body>
+
+    <h1>Анатомия CSS-правила</h1>
+
+    <p>
+        CSS-правило состоит из селектора и блока объявлений в фигурных скобках.
+        Селектор указывает, к каким элементам применяются стили, а каждое объявление
+        связывает свойство и значение через двоеточие и завершается точкой с запятой.
+    </p>
+
+    <h2>Из чего состоит правило</h2>
+
+    <p>
+        Например, в правиле <strong>h1 { color: #16324f; }</strong> селектором служит
+        тег h1, свойством — color, а значением — шестнадцатеричный цвет. Таких
+        объявлений внутри одного блока может быть сколько угодно.
+    </p>
+
+    <h2>Зачем нужны комментарии</h2>
+
+    <p>
+        Комментарии помогают объяснить неочевидные решения и временно отключить код.
+        В этом документе использованы все три вида: однострочный, многострочный и
+        комментарий в конце строки. Подробнее — в
+        <a href="https://developer.mozilla.org/ru/docs/Web/CSS/Syntax">справочнике MDN</a>.
+    </p>
+
+</body>
+</html>

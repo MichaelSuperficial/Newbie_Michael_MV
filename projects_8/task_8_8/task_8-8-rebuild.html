@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Визитка — Максим Федотов</title>
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            font-family: "Segoe UI", Arial, sans-serif;
+            line-height: 1.6;
+            color: #22303c;
+            background: #f5f7fa;
+        }
+
+        .site-header {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            gap: 16px;
+            padding: 16px 24px;
+            background: #1f3a5f;
+            color: #ffffff;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 20px;
+            font-weight: 700;
+            letter-spacing: 0.5px;
+        }
+
+        .logo svg {
+            display: block;
+        }
+
+        .site-nav ul {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 18px;
+            margin: 0;
+            padding: 0;
+            list-style: none;
+        }
+
+        .site-nav a {
+            color: #d7e6ff;
+            text-decoration: none;
+            padding-bottom: 2px;
+            border-bottom: 2px solid transparent;
+        }
+
+        .site-nav a:hover {
+            color: #ffffff;
+            border-bottom-color: #7fb4ff;
+        }
+
+        main {
+            max-width: 960px;
+            margin: 0 auto;
+            padding: 24px 16px 40px;
+        }
+
+        section {
+            margin-bottom: 28px;
+        }
+
+        h1, h2 {
+            color: #1f3a5f;
+        }
+
+        h1 {
+            font-size: 32px;
+            margin-top: 0;
+        }
+
+        h2 {
+            font-size: 22px;
+            border-left: 4px solid #4c86d8;
+            padding-left: 10px;
+        }
+
+        .skills {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin: 0;
+            padding: 0;
+            list-style: none;
+        }
+
+        .skills li {
+            background: #e2ecfb;
+            color: #1f3a5f;
+            padding: 4px 12px;
+            border-radius: 12px;
+            font-size: 14px;
+        }
+
+        article {
+            background: #ffffff;
+            padding: 16px 18px;
+            border-radius: 8px;
+            box-shadow: 0 1px 4px rgba(31, 58, 95, 0.12);
+            margin-bottom: 14px;
+        }
+
+        article h3 {
+            margin-top: 0;
+            font-size: 18px;
+            color: #2b4d78;
+        }
+
+        .site-footer {
+            background: #1f3a5f;
+            color: #c9d8ea;
+            padding: 20px 24px;
+            font-size: 14px;
+        }
+
+        .site-footer p {
+            margin: 0 0 6px;
+        }
+
+        .site-footer address {
+            font-style: normal;
+        }
+
+        .site-footer a {
+            color: #9cc4ff;
+        }
+    </style>
+</head>
+<body>
+
+    <header class="site-header">
+        <div class="logo">
+            <svg width="28" height="28" viewBox="0 0 28 28" role="img" aria-label="Логотип MF">
+                <rect x="1" y="1" width="26" height="26" rx="6" fill="#4c86d8"></rect>
+                <path d="M8 20V9h3.2l2.8 6 2.8-6H20v11h-2.6v-7l-2.5 5.4h-1.8L10.6 13v7H8z" fill="#ffffff"></path>
+            </svg>
+            <span>MF&nbsp;Studio</span>
+        </div>
+
+        <nav class="site-nav" aria-label="Основное меню">
+            <ul>
+                <li><a href="#about">Обо мне</a></li>
+                <li><a href="#skills">Навыки</a></li>
+                <li><a href="#projects">Проекты</a></li>
+                <li><a href="#contacts">Контакты</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main>
+
+        <section id="about">
+            <h1>Привет, я Максим</h1>
+            <p>Веб-разработчик и преподаватель информатики. Собираю адаптивные интерфейсы,
+               упрощаю сложное и люблю чистую семантичную вёрстку без лишних обёрток.</p>
+        </section>
+
+        <section id="skills">
+            <h2>Навыки</h2>
+            <ul class="skills">
+                <li>HTML5</li>
+                <li>CSS3</li>
+                <li>JavaScript</li>
+                <li>Git</li>
+                <li>Адаптивная вёрстка</li>
+                <li>Доступность</li>
+            </ul>
+        </section>
+
+        <section id="projects">
+            <h2>Проекты</h2>
+
+            <article>
+                <h3>Лендинг для онлайн-курсов</h3>
+                <p>Одностраничный сайт с калькулятором стоимости, адаптивной сеткой и
+                   формой записи. Сделан на чистом HTML и CSS.</p>
+            </article>
+
+            <article>
+                <h3>Справочник по семантике</h3>
+                <p>Интерактивная шпаргалка по HTML-тегам с примерами кода и подсказками
+                   по доступности.</p>
+            </article>
+
+            <article>
+                <h3>Учебный тренажёр по CSS</h3>
+                <p>Набор заданий на селекторы, псевдоклассы и единицы измерения,
+                   с автоматической проверкой ответов.</p>
+            </article>
+        </section>
+
+    </main>
+
+    <footer class="site-footer" id="contacts">
+        <p>&copy; 2026 Максим Федотов. Все права защищены.</p>
+        <address>
+            Написать: <a href="mailto:max@example.com">max@example.com</a><br>
+            GitHub: <a href="https://github.com/">github.com/mfedotov</a>
+        </address>
+    </footer>
+
+</body>
+</html>

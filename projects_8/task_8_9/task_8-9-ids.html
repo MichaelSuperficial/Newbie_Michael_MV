@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Якорные ссылки и селекторы по id</title>
+    <style>
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            margin: 0;
+            font-family: "Segoe UI", Arial, sans-serif;
+            line-height: 1.6;
+            color: #1f2933;
+            background: #ffffff;
+        }
+
+        nav {
+            position: sticky;
+            top: 0;
+            display: flex;
+            gap: 20px;
+            padding: 14px 24px;
+            background: #243b55;
+        }
+
+        nav a {
+            color: #dce8f5;
+            text-decoration: none;
+            font-weight: 600;
+        }
+
+        nav a:hover {
+            color: #ffffff;
+            text-decoration: underline;
+        }
+
+        h2 {
+            margin-top: 0;
+        }
+
+        p {
+            margin-bottom: 0;
+        }
+
+        #about {
+            background: #e0eaff;
+            padding: 20px;
+        }
+
+        #projects {
+            background: #e7f7ec;
+            padding: 32px 20px;
+        }
+
+        #contacts {
+            background: #fdf0e3;
+            padding: 44px 20px;
+        }
+
+        .section-wrap {
+            max-width: 820px;
+            margin: 0 auto;
+        }
+
+        .page-head {
+            max-width: 820px;
+            margin: 0 auto;
+            padding: 28px 20px 8px;
+        }
+    </style>
+</head>
+<body>
+
+    <nav aria-label="Навигация по странице">
+        <a href="#about">Обо мне</a>
+        <a href="#projects">Проекты</a>
+        <a href="#contacts">Контакты</a>
+    </nav>
+
+    <div class="page-head">
+        <h1>Одностраничник с якорями</h1>
+        <p>Кликните по ссылке в меню — страница плавно прокрутится к нужному блоку.</p>
+    </div>
+
+    <section id="about">
+        <div class="section-wrap">
+            <h2>Обо мне</h2>
+            <p>Меня зовут Максим, я учусь веб-разработке и собираю небольшие проекты:
+               от статических лендингов до учебных тренажёров. Больше всего люблю
+               аккуратную вёрстку и понятную структуру документа.</p>
+        </div>
+    </section>
+
+    <section id="projects">
+        <div class="section-wrap">
+            <h2>Проекты</h2>
+            <p>В портфолио — адаптивный лендинг онлайн-курсов, справочник по семантике
+               HTML и тренажёр по CSS-селекторам. Каждый проект я выкладываю в открытый
+               репозиторий с описанием и инструкцией по запуску.</p>
+        </div>
+    </section>
+
+    <section id="contacts">
+        <div class="section-wrap">
+            <h2>Контакты</h2>
+            <p>Почта для связи: <a href="mailto:max@example.com">max@example.com</a>.
+               Отвечаю обычно в течение одного рабочего дня.</p>
+        </div>
+    </section>
+
+</body>
+</html>

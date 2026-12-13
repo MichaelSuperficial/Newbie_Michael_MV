@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Учебное Flask-приложение: статистика цен из базы student_task">
+  <title>Анализ цен — student_task</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+  <script src="{{ url_for('static', filename='script.js') }}" defer></script>
+</head>
+<body>
+  <header class="app-header">
+    <h1>Анализ цен интернет-магазина</h1>
+    <p class="subtitle">
+      Flask + SQLAlchemy + pandas · база <code>student_task</code>
+    </p>
+  </header>
+
+  <aside class="sidebar" aria-label="Панель действий">
+    <section>
+      <h2>Метрики</h2>
+      <button class="action" type="button" data-kind="metric"
+              data-title="Средняя цена" data-url="/api/value/avg-price">
+        Средняя цена
+      </button>
+      <button class="action" type="button" data-kind="metric"
+              data-title="Медиана цены" data-url="/api/value/median-price">
+        Медиана цены
+      </button>
+      <button class="action" type="button" data-kind="metric"
+              data-title="Стандартное отклонение" data-url="/api/value/std-price">
+        Ст. отклонение
+      </button>
+      <button class="action" type="button" data-kind="metric"
+              data-title="Максимальная цена" data-url="/api/value/max-price">
+        Максимальная цена
+      </button>
+      <button class="action" type="button" data-kind="metric"
+              data-title="Товаров в базе" data-url="/api/value/total-products">
+        Товаров в базе
+      </button>
+    </section>
+
+    <section>
+      <h2>Графики</h2>
+      <button class="action" type="button" data-kind="chart"
+              data-title="Средняя цена по категориям"
+              data-url="/api/chart/category-bar">
+        Средняя цена по категориям
+      </button>
+      <button class="action" type="button" data-kind="chart"
+              data-title="Распределение цен"
+              data-url="/api/chart/price-hist">
+        Распределение цен
+      </button>
+    </section>
+
+    <button id="reset" class="action ghost" type="button">
+      Очистить
+    </button>
+  </aside>
+
+  <main id="content" class="content" aria-live="polite">
+    <section class="placeholder">
+      <h2>Выберите действие</h2>
+      <p>
+        Нажмите кнопку в панели слева — результат появится здесь
+        без перезагрузки страницы.
+      </p>
+    </section>
+  </main>
+
+  <footer class="app-footer">
+    <p>
+      Учебный проект · task_8_13 · данные: PostgreSQL
+      <code>student_task</code>
+    </p>
+  </footer>
+</body>
+</html>

@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Внутренние стили: селекторы по тегам</title>
+    <style>
+        body {
+            margin: 0;
+            padding: 32px 24px;
+            background: #f4f6f8;
+            font-family: Georgia, "Times New Roman", serif;
+            color: #2c3440;
+        }
+
+        h1 {
+            color: #1b3a5c;
+            background: #e8f0fa;
+            font-size: 30px;
+            font-family: "Segoe UI", Arial, sans-serif;
+            padding: 16px 20px;
+            margin: 0 0 20px;
+            border-left: 6px solid #1b3a5c;
+            text-align: left;
+        }
+
+        p {
+            background: #ffffff;
+            font-size: 16px;
+            padding: 14px 18px;
+            margin: 0 0 12px;
+            border: 1px solid #d7dde5;
+            text-align: justify;
+        }
+
+        ul {
+            background: #ffffff;
+            font-size: 15px;
+            font-family: Arial, sans-serif;
+            padding: 16px 16px 16px 40px;
+            margin: 0 0 18px;
+            border: 1px solid #d7dde5;
+            color: #22303c;
+        }
+
+        li {
+            color: #1b3a5c;
+            padding: 6px 10px;
+            margin-bottom: 6px;
+            border-left: 3px solid #4c86d8;
+            background: #f0f5fb;
+        }
+
+        a {
+            color: #12457c;
+            font-family: "Segoe UI", Arial, sans-serif;
+            text-decoration: underline;
+        }
+
+        a:hover {
+            color: red;
+        }
+    </style>
+</head>
+<body>
+
+    <h1>Внутренние стили: всё оформление в &lt;style&gt;</h1>
+
+    <p>
+        Первый абзац больше не содержит атрибута style. Его цвет, фон и отступы задаёт
+        правило для селектора p, расположенное в блоке style внутри раздела head.
+    </p>
+
+    <p>
+        Второй абзац оформлен тем же правилом. Меняя одно объявление, мы сразу
+        обновляем все абзацы страницы — в этом и состоит преимущество внутренних
+        и внешних стилей перед инлайн-атрибутами.
+    </p>
+
+    <p>
+        Третий абзац выглядит так же, как и первые два: селектор по тегу действует на
+        каждый элемент p. Ниже — список и ссылка с эффектом при наведении.
+    </p>
+
+    <ul>
+        <li>Правило h1 задаёт цвет, фон, размер шрифта и отступы.</li>
+        <li>Правило p оформляет все абзацы одновременно.</li>
+        <li>Правило li добавляет левую полосу каждому пункту списка.</li>
+    </ul>
+
+    <p>
+        Наведите курсор на ссылку, чтобы увидеть псевдокласс :hover —
+        <a href="https://stepik.org">перейти на Stepik</a>.
+    </p>
+
+</body>
+</html>

@@ -1,0 +1,58 @@
+/* Общий файл стилей для страниц index.html и about.html */
+
+body {
+    margin: 0;
+    padding: 32px 20px;
+    font-family: "Segoe UI", Arial, sans-serif;
+    background: #f6f8fb;
+    color: #25313d;
+    line-height: 1.6;
+}
+
+h1 {
+    color: #16324f;
+    font-size: 30px;
+    margin: 0 0 16px;
+    padding-bottom: 10px;
+    border-bottom: 3px solid #4c86d8;
+}
+
+p {
+    font-size: 16px;
+    max-width: 720px;
+    margin: 0 0 12px;
+}
+
+a {
+    color: #1a5fb4;
+    text-decoration: underline;
+}
+
+a:hover {
+    color: red;
+    text-decoration: none;
+}
+
+.highlight {
+    background: #fff6c9;
+    padding: 2px 6px;
+    border-radius: 4px;
+    font-weight: 600;
+}
+
+.page {
+    max-width: 780px;
+    margin: 0 auto;
+    background: #ffffff;
+    padding: 28px 32px;
+    border: 1px solid #dce3ec;
+    border-radius: 10px;
+    box-shadow: 0 4px 14px rgba(22, 50, 79, 0.08);
+}
+
+.page-nav {
+    margin-top: 24px;
+    padding-top: 14px;
+    border-top: 1px solid #e2e8f0;
+    font-size: 15px;
+}

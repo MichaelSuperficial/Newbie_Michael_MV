@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Inline-стили: оформление через атрибут style</title>
+</head>
+<body style="margin: 0; padding: 32px 24px; background: #f4f6f8; font-family: Georgia, 'Times New Roman', serif; color: #2c3440;">
+
+    <h1 style="color: #1b3a5c; background: #e8f0fa; font-size: 30px; font-family: 'Segoe UI', Arial, sans-serif; padding: 16px 20px; margin: 0 0 20px; border-left: 6px solid #1b3a5c; text-align: left;">
+        Инлайн-стили: всё оформление в атрибуте style
+    </h1>
+
+    <p style="color: #333c48; background: #ffffff; font-size: 16px; font-family: Georgia, serif; padding: 14px 18px; margin: 0 0 12px; border: 1px solid #d7dde5; text-align: justify;">
+        Первый абзац оформлен только инлайн-стилями. У каждого элемента здесь заданы
+        цвет текста, фон, размер шрифта, отступы и рамка — без единого правила в
+        отдельном блоке стилей.
+    </p>
+
+    <p style="color: #2f5233; background: #eef7ef; font-size: 15px; font-family: 'Verdana', sans-serif; padding: 12px 18px; margin: 0 0 12px; border-left: 4px solid #2f5233; text-align: left;">
+        Второй абзац показывает, что одинаковые по смыслу абзацы можно оформить
+        по-разному, если менять свойства прямо в теге.
+    </p>
+
+    <p style="color: #5a3b1e; background: #fdf3e6; font-size: 15px; font-family: 'Courier New', monospace; padding: 12px 18px; margin: 0 0 20px; border: 1px dashed #b98a52; text-align: center;">
+        Третий абзац — с моноширинным шрифтом и пунктирной рамкой.
+    </p>
+
+    <ul style="color: #22303c; background: #ffffff; font-size: 15px; font-family: Arial, sans-serif; padding: 16px 16px 16px 40px; margin: 0; border: 1px solid #d7dde5;">
+        <li style="color: #1b3a5c; background: #f0f5fb; font-size: 15px; padding: 6px 10px; margin-bottom: 6px; border-left: 3px solid #4c86d8;">
+            Инлайн-стили применяются только к своему элементу.
+        </li>
+        <li style="color: #1b3a5c; background: #f0f5fb; font-size: 15px; padding: 6px 10px; margin-bottom: 6px; border-left: 3px solid #4c86d8;">
+            Их сложно переиспользовать и поддерживать в большом проекте.
+        </li>
+        <li style="color: #1b3a5c; background: #f0f5fb; font-size: 15px; padding: 6px 10px; margin-bottom: 0; border-left: 3px solid #4c86d8;">
+            Зато они наглядны для быстрых демонстраций.
+        </li>
+    </ul>
+
+</body>
+</html>

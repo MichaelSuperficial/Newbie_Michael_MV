@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Основы селекторов CSS</title>
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            padding: 32px 24px;
+            font-family: "Segoe UI", Arial, sans-serif;
+            line-height: 1.6;
+            background: #f3f5f8;
+            color: #24303c;
+        }
+
+        p {
+            max-width: 760px;
+            margin: 0 0 12px;
+            font-size: 16px;
+        }
+
+        .lead {
+            font-size: 19px;
+            color: #16324f;
+            background: #e8f0fa;
+            padding: 12px 16px;
+            border-left: 5px solid #4c86d8;
+        }
+
+        #title {
+            color: #8d2a1f;
+            font-size: 32px;
+            margin: 0 0 20px;
+            padding-bottom: 10px;
+            border-bottom: 3px solid #8d2a1f;
+        }
+
+        h1, h2, h3 {
+            font-family: Georgia, "Times New Roman", serif;
+            letter-spacing: 0.3px;
+        }
+
+        .box {
+            width: 100%;
+            max-width: 760px;
+            margin-bottom: 14px;
+            padding: 16px 18px;
+            background: #ffffff;
+            border: 1px solid #d7dee7;
+            border-radius: 8px;
+        }
+
+        .box.highlight {
+            background: #fff8d6;
+            border-color: #e8d06a;
+        }
+
+        .box.highlight.large {
+            padding: 28px 24px;
+            font-size: 19px;
+            box-shadow: 0 6px 16px rgba(22, 50, 79, 0.14);
+        }
+    </style>
+</head>
+<body>
+
+    <h1 id="title">Селекторы CSS на практике</h1>
+
+    <p>
+        Этот абзац оформлен правилом по тегу p: у него ограничена ширина строки,
+        заданы отступы и размер шрифта. Он ничем не отличается от соседних абзацев
+        без класса.
+    </p>
+
+    <p class="lead">
+        А этот абзац получил класс lead: крупнее, с фоном и левой полосой. Класс
+        можно применять к любому количеству элементов.
+    </p>
+
+    <div class="box">Обычный блок с классом box: белый фон, тонкая рамка, скругления.</div>
+
+    <div class="box highlight">Блок с двумя классами box и highlight — фон и рамка меняются только при совместном совпадении.</div>
+
+    <div class="box highlight large">Блок с тремя классами: добавляются увеличенные отступы, крупный шрифт и тень.</div>
+
+</body>
+</html>

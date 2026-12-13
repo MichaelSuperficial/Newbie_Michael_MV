@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Мой день — фотогалерея (задание 8-6)</title>
+  <style>
+    * { box-sizing: border-box; }
+    body { margin: 0; padding: 2rem 1rem 4rem; font-family: "Segoe UI", Arial, sans-serif; background: #0f172a; color: #e2e8f0; line-height: 1.6; }
+    h1 { text-align: center; color: #f8fafc; margin: 0 0 .4rem; font-size: clamp(2rem, 4vw, 3rem); }
+    .subtitle { text-align: center; color: #94a3b8; margin: 0 auto 2.5rem; max-width: 640px; }
+    .gallery { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 1.5rem; max-width: 1200px; margin: 0 auto; }
+    figure { margin: 0; background: #1e293b; border-radius: 14px; overflow: hidden; box-shadow: 0 6px 20px rgba(0,0,0,.35); }
+    figure a { display: block; }
+    img { width: 100%; height: auto; display: block; transition: transform .3s ease; }
+    figure:hover img { transform: scale(1.03); }
+    figcaption { padding: .9rem 1.1rem 1.1rem; color: #cbd5e1; font-size: .95rem; }
+    figcaption strong { color: #f8fafc; display: block; margin-bottom: .15rem; }
+    .lead { grid-column: 1 / -1; }
+    footer { max-width: 1200px; margin: 3rem auto 0; text-align: center; color: #64748b; font-size: .85rem; }
+  </style>
+</head>
+<body>
+  <h1>Мой день</h1>
+  <p class="subtitle">Маленькая фотогалерея из семи кадров: от утреннего света до вечернего города.</p>
+
+  <main class="gallery">
+    <figure class="lead">
+      <a href="task_8-6-basic/images/photo.jpg" target="_blank" rel="noopener">
+        <img src="task_8-6-basic/images/photo.jpg" alt="Утро: горный пейзаж с солнцем и градиентным небом"
+             width="600" height="400" loading="eager">
+      </a>
+      <figcaption>
+        <strong>Введение · утро</strong>
+        День начинается с рассвета над горами. Нажмите на снимок, чтобы открыть полную версию в новой вкладке.
+      </figcaption>
+    </figure>
+
+    <figure>
+      <img src="task_8-6-basic/images/day-1.jpg" alt="Тёплый рассвет и мягкие облака" width="800" height="600" loading="lazy">
+      <figcaption>
+        <strong>07:15 · рассвет</strong>
+        Первые лучи окрашивают небо в тёплые оттенки, а город ещё спит.
+      </figcaption>
+    </figure>
+
+    <figure>
+      <img src="task_8-6-basic/images/day-2.jpg" alt="Прогулка у воды в ясный день" width="800" height="600" loading="lazy">
+      <figcaption>
+        <strong>09:40 · прогулка</strong>
+        Короткая прогулка у воды помогает собраться с мыслями перед работой.
+      </figcaption>
+    </figure>
+
+    <figure>
+      <img src="task_8-6-basic/images/day-3.jpg" alt="Чашка кофе на столе" width="800" height="600" loading="lazy">
+      <figcaption>
+        <strong>11:05 · кофе</strong>
+        Пауза на кофе — маленький ритуал, который делит день на две части.
+      </figcaption>
+    </figure>
+
+    <figure>
+      <img src="task_8-6-basic/images/day-4.jpg" alt="Рабочий стол с ноутбуком и документами" width="800" height="600" loading="lazy">
+      <figcaption>
+        <strong>14:20 · работа</strong>
+        Время сосредоточенной работы: задачи, заметки и тишина в наушниках.
+      </figcaption>
+    </figure>
+
+    <figure>
+      <img src="task_8-6-basic/images/day-5.jpg" alt="Закат над городом" width="800" height="600" loading="lazy">
+      <figcaption>
+        <strong>18:50 · закат</strong>
+        Небо становится оранжево-фиолетовым, и день постепенно замедляется.
+      </figcaption>
+    </figure>
+
+    <figure>
+      <img src="task_8-6-basic/images/day-6.jpg" alt="Вечерний город в синих сумерках" width="800" height="600" loading="lazy">
+      <figcaption>
+        <strong>21:30 · вечер</strong>
+        Огни домов и синие сумерки — спокойный финал насыщенного дня.
+      </figcaption>
+    </figure>
+  </main>
+
+  <footer>Задание 8-6 · фотогалерея «Мой день» · изображения сгенерированы локально.</footer>
+</body>
+</html>

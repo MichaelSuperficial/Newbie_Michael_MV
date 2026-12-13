@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Псевдоклассы и селекторы по атрибутам</title>
+    <style>
+        body {
+            margin: 0;
+            padding: 32px 24px;
+            font-family: "Segoe UI", Arial, sans-serif;
+            line-height: 1.6;
+            background: #f5f6f9;
+            color: #25313d;
+        }
+
+        h1 {
+            color: #16324f;
+            margin: 0 0 8px;
+            font-size: 30px;
+        }
+
+        h2 {
+            color: #2b4d78;
+            margin: 28px 0 12px;
+            font-size: 21px;
+        }
+
+        .wrap {
+            max-width: 820px;
+            margin: 0 auto;
+        }
+
+        /* ---------- Список: first-child, last-child, nth-child, not ---------- */
+        ol {
+            margin: 0 0 8px;
+            padding-left: 26px;
+            max-width: 560px;
+        }
+
+        li {
+            padding: 7px 10px;
+            background: #ffffff;
+        }
+
+        li:first-child {
+            font-weight: 700;
+            color: #12457c;
+            border-radius: 6px 6px 0 0;
+        }
+
+        li:last-child {
+            color: #8d2a1f;
+            border-radius: 0 0 6px 6px;
+        }
+
+        li:nth-child(3n) {
+            background: #eef4fd;
+        }
+
+        li:not(:first-child) {
+            border-top: 1px solid #ddd;
+        }
+
+        /* ---------- Таблица: nth-child ---------- */
+        table {
+            border-collapse: collapse;
+            width: 100%;
+            max-width: 640px;
+            background: #ffffff;
+            font-size: 15px;
+        }
+
+        th, td {
+            padding: 9px 14px;
+            text-align: left;
+            border: 1px solid #dce3ec;
+        }
+
+        thead th {
+            background: #16324f;
+            color: #ffffff;
+        }
+
+        tbody tr:nth-child(even) {
+            background: #f0f5fb;
+        }
+
+        /* ---------- Ссылки: hover и селектор по атрибуту ---------- */
+        a {
+            color: #1a5fb4;
+            text-decoration: underline;
+        }
+
+        a:hover {
+            color: #0d3f80;
+            background: #e3eefc;
+        }
+
+        a[href$=".pdf"] {
+            color: red;
+            font-weight: 700;
+        }
+
+        a[href$=".pdf"]::before {
+            content: "PDF ";
+            font-size: 12px;
+            background: #ffe3e3;
+            padding: 1px 5px;
+            border-radius: 4px;
+            margin-right: 4px;
+        }
+
+        /* ---------- Форма: focus и required ---------- */
+        form {
+            max-width: 380px;
+            background: #ffffff;
+            padding: 20px 22px;
+            border: 1px solid #dce3ec;
+            border-radius: 10px;
+        }
+
+        form p {
+            margin: 0 0 12px;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 4px;
+            font-size: 14px;
+            font-weight: 600;
+        }
+
+        input {
+            width: 100%;
+            padding: 8px 10px;
+            font-size: 15px;
+            border: 1px solid #c3ccd8;
+            border-radius: 6px;
+            box-sizing: border-box;
+        }
+
+        input:focus {
+            outline: none;
+            border-color: #2f6fd0;
+            box-shadow: 0 0 0 3px rgba(47, 111, 208, 0.22);
+        }
+
+        input:required {
+            border-left: 4px solid #d9822b;
+        }
+
+        button {
+            border: 0;
+            background: #2f6fd0;
+            color: #ffffff;
+            font-size: 15px;
+            padding: 9px 20px;
+            border-radius: 6px;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background: #22579f;
+        }
+
+        .links p {
+            margin: 0 0 8px;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="wrap">
+        <h1>Псевдоклассы и селекторы по атрибутам</h1>
+
+        <h2>Список</h2>
+        <ol>
+            <li>Первый пункт оформлен через li:first-child.</li>
+            <li>Второй пункт получает верхнюю границу через li:not(:first-child).</li>
+            <li>Третий подсвечен правилом li:nth-child(3n).</li>
+            <li>Четвёртый пункт выглядит как обычный элемент списка.</li>
+            <li>Пятый пункт снова получает фон из li:nth-child(3n)? Нет — 3n даёт 3 и 6.</li>
+            <li>Шестой пункт подсвечен на 3n, а также оформлен как li:last-child.</li>
+        </ol>
+
+        <h2>Таблица</h2>
+        <table>
+            <thead>
+                <tr>
+                    <th>День</th>
+                    <th>Тема занятия</th>
+                    <th>Часы</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td>1</td>
+                    <td>Структура HTML-документа</td>
+                    <td>2</td>
+                </tr>
+                <tr>
+                    <td>2</td>
+                    <td>Селекторы и каскад</td>
+                    <td>2</td>
+                </tr>
+                <tr>
+                    <td>3</td>
+                    <td>Блочная модель</td>
+                    <td>2</td>
+                </tr>
+                <tr>
+                    <td>4</td>
+                    <td>Псевдоклассы и псевдоэлементы</td>
+                    <td>2</td>
+                </tr>
+                <tr>
+                    <td>5</td>
+                    <td>Адаптивная вёрстка</td>
+                    <td>3</td>
+                </tr>
+            </tbody>
+        </table>
+
+        <h2>Ссылки</h2>
+        <div class="links">
+            <p>Внутренняя: <a href="about.html">страница о курсе</a>.</p>
+            <p>Внешняя: <a href="https://stepik.org">Stepik</a>.</p>
+            <p>Файл: <a href="document.pdf">конспект занятий (PDF)</a> — красный цвет задаёт a[href$=".pdf"].</p>
+        </div>
+
+        <h2>Форма записи</h2>
+        <form action="#" method="post">
+            <p>
+                <label for="name">Имя</label>
+                <input type="text" id="name" name="name" placeholder="Как к вам обращаться">
+            </p>
+            <p>
+                <label for="email">Электронная почта</label>
+                <input type="email" id="email" name="email" required placeholder="you@example.com">
+            </p>
+            <p>
+                <button type="submit">Записаться</button>
+            </p>
+        </form>
+    </div>
+
+</body>
+</html>

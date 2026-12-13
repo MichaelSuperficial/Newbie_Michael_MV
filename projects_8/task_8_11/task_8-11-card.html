@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Карточка товара — шорткаты и селекторы</title>
+    <style>
+        /* Однострочный комментарий: базовые стили страницы. */
+        body {
+            margin: 0;
+            padding: 40px 20px;
+            font-family: "Segoe UI", "Helvetica Neue", Arial, sans-serif;
+            line-height: 1.5;                 /* число без единицы: множитель */
+            color: #22303c;
+            background: #eef1f5;
+        }
+
+        /*
+           Группировка селекторов через запятую:
+           общие свойства для всех заголовков.
+        */
+        h1, h2, h3 {
+            margin-top: 0;
+            color: #16324f;
+        }
+
+        /* Правило по классу .card — каркас карточки. */
+        .card {
+            max-width: 320px;
+            margin: 0 auto;
+            background: #ffffff;
+            border: 1px solid #d5dde8;
+            border-radius: 12px;
+            padding: 20px 24px 24px 24px;     /* шорткат padding с четырьмя значениями */
+            box-shadow: 0 6px 18px rgba(22, 50, 79, 0.10);
+        }
+
+        .product h2 {
+            font-size: 20px;
+            margin-bottom: 8px;
+        }
+
+        .description {
+            font-size: 15px;
+            color: #55636f;
+            margin: 0 0 16px;
+        }
+
+        .price {
+            font-size: 24px;
+            font-weight: 700;
+            color: #b23b2e;
+            margin: 0 0 18px;
+        }
+
+        /* Правило с двумя классами: только кнопка с модификатором primary. */
+        .btn.btn-primary {
+            display: inline-block;
+            border: 0;
+            background: #2f6fd0;
+            color: #ffffff;
+            font-size: 16px;
+            padding: 10px 22px;
+            border-radius: 8px;
+            cursor: pointer;
+        }
+
+        .btn.btn-primary:hover {
+            background: #22579f;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="card product">
+        <h2>Название товара</h2>
+        <p class="description">Описание...</p>
+        <p class="price">1500 ₽</p>
+        <button class="btn btn-primary">Купить</button>
+    </div>
+
+</body>
+</html>

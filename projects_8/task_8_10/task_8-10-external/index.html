@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Внешние стили — главная</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+    <main class="page">
+        <h1>Внешние стили: главная страница</h1>
+
+        <p>
+            Эта страница и её соседка about.html используют один и тот же файл
+            <span class="highlight">styles.css</span>. Достаточно подключить его через
+            тег link в разделе head, и оформление станет общим для всего сайта.
+        </p>
+
+        <p>
+            Внешняя таблица стилей хранится отдельно от разметки: её проще
+            редактировать, кэшировать и повторно использовать на десятках страниц.
+            Попробуйте навести курсор на ссылки — цвет меняется благодаря правилу
+            a:hover.
+        </p>
+
+        <p class="page-nav">
+            Перейти на вторую страницу: <a href="about.html">О проекте</a>.
+            Внешняя ссылка: <a href="https://stepik.org">Stepik</a>.
+        </p>
+    </main>
+
+</body>
+</html>
